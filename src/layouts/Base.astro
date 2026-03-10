@@ -1,0 +1,67 @@
+---
+import '../styles/base.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+  canonicalUrl?: string;
+  jsonLd?: object;
+}
+
+const {
+  title = 'Bruttó Nettó Kalkulátor 2026 | BérTükör',
+  description = 'Számold ki a nettó fizetésed a bruttó béredből pillanatok alatt. Frissített 2026-os adó- és járulékkulcsokkal.',
+  canonicalUrl = 'https://bertukor.hu',
+  jsonLd,
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="hu">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#13132B" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
+
+    <!-- Font preloads -->
+    <link
+      rel="preload"
+      href="/fonts/general-sans-variable.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="/fonts/KodeMono-VariableFont_wght.ttf"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+
+    <!-- Open Graph -->
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content="/og-image.png" />
+    <meta property="og:locale" content="hu_HU" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content="/og-image.png" />
+
+    <!-- JSON-LD -->
+    {jsonLd && (
+      <script is:inline type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+    )}
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>

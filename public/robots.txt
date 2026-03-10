@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://bertukor.hu/sitemap-index.xml

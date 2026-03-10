@@ -1,0 +1,61 @@
+---
+import Base from '../layouts/Base.astro';
+import Calculator from '../components/Calculator/Calculator.jsx';
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Mennyi a nettó fizetésem 500 000 Ft bruttóból?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "500 000 Ft bruttó fizetésből 332 500 Ft nettó fizetés jár 2026-ban. A 15% SZJA 75 000 Ft, a 18,5% TB járulék 92 500 Ft levonással csökkenti a bruttó bért."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Hogyan számolják ki a nettó bért?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A nettó bér kiszámítása: bruttó bér − SZJA (15%) − TB járulék (18,5%) = nettó bér. Összesen 33,5% a levonás, tehát nettó = bruttó × 0,665. Egyes adókedvezmények (pl. családi kedvezmény, 25 év alatti mentesség) csökkenthetik a tényleges levonást."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Mennyi adót fizetek a fizetésem után?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "2026-ban a munkavállalót 15% SZJA és 18,5% TB járulék terheli (összesen 33,5%). A munkáltatót ezenfelül 13% SZOCHO is terheli. Adókedvezmények (pl. gyermekek után járó családi kedvezmény) csökkenthetik a befizetendő adót."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Mi a minimálbér 2026-ban?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A minimálbér 2026-ban 322 800 Ft bruttó/hó, ami körülbelül 214 662 Ft nettó fizetést jelent."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Milyen adókedvezményeket vehetek igénybe?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "2026-ban a főbb adókedvezmények: családi kedvezmény (gyermekek száma alapján), 25 év alatti fiatalok SZJA-mentessége (693 740 Ft/hó jövedelemhatárig), 30 év alatti anyák SZJA-mentessége, kétgyermekes anyák kedvezménye (40 éves korig), és NÉTAK (3 vagy több gyermeket nevelő anyák élethosszig tartó SZJA-mentessége)."
+      }
+    }
+  ]
+};
+---
+
+<Base
+  title="Bruttó Nettó Kalkulátor 2026 | BérTükör"
+  description="Számold ki a nettó fizetésed a bruttó béredből pillanatok alatt. Frissített 2026-os adó- és járulékkulcsokkal."
+  jsonLd={jsonLd}
+>
+  <main>
+    <Calculator client:load />
+  </main>
+</Base>

@@ -1,0 +1,122 @@
+.rows {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.row {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-4) 0;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.rowHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--space-4);
+}
+
+.rowLabel {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+
+.rowValue {
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  font-variant-numeric: tabular-nums;
+  color: var(--color-text);
+  font-weight: var(--font-weight-medium);
+  white-space: nowrap;
+}
+
+/* ── Individual progress bars ────────────────────────────────── */
+.barTrack {
+  height: 6px;
+  background: var(--color-border);
+  border-radius: var(--radius-full);
+  overflow: hidden;
+}
+
+.barFill {
+  height: 100%;
+  border-radius: var(--radius-full);
+  transition: width 150ms ease-out;
+}
+
+.barSzja {
+  background: var(--color-bar-szja);
+}
+
+.barTb {
+  background: var(--color-bar-tb);
+}
+
+.barNetto {
+  background: var(--color-bar-netto);
+}
+
+/* ── Stacked proportional bar ────────────────────────────────── */
+.stackedBar {
+  display: flex;
+  height: 16px;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  margin-top: var(--space-6);
+}
+
+.stackedSzja {
+  background: var(--color-bar-szja);
+}
+
+.stackedTb {
+  background: var(--color-bar-tb);
+}
+
+.stackedNetto {
+  background: var(--color-bar-netto);
+}
+
+/* ── Legend labels ───────────────────────────────────────────── */
+.stackedLabels {
+  display: flex;
+  gap: var(--space-5);
+  margin-top: var(--space-3);
+  flex-wrap: wrap;
+}
+
+.labelSzja,
+.labelTb,
+.labelNetto {
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.labelSzja::before,
+.labelTb::before,
+.labelNetto::before {
+  content: '';
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+  flex-shrink: 0;
+}
+
+.labelSzja::before {
+  background: var(--color-bar-szja);
+}
+
+.labelTb::before {
+  background: var(--color-bar-tb);
+}
+
+.labelNetto::before {
+  background: var(--color-bar-netto);
+}
