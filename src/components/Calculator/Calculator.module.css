@@ -69,20 +69,28 @@
   margin: 0;
 }
 
-/* ── Ruler-style slider ──────────────────────────────────────── */
+/* ── Ruler-style slider (native <input type="range">) ────────── */
 .sliderRoot {
-  position: relative;
-  display: flex;
-  align-items: center;
-  user-select: none;
-  touch-action: none;
+  display: block;
+  width: 100%;
+  height: 36px;
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  border: none;
+  outline: none;
+  padding: 0;
+  margin: 0;
   cursor: pointer;
-  height: 32px;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
 }
 
-.sliderTrack {
-  touch-action: none;
-  cursor: pointer;
+/* Track — WebKit/Blink */
+.sliderRoot::-webkit-slider-runnable-track {
+  height: 24px;
   background: repeating-linear-gradient(
     to right,
     rgba(255, 255, 255, 0.35) 0px,
@@ -90,20 +98,51 @@
     transparent 1px,
     transparent 8px
   );
-  position: relative;
-  flex-grow: 1;
-  height: 24px;
   border-radius: 0;
+  border: none;
 }
 
-.sliderRange {
-  opacity: 0;
-  pointer-events: none;
+/* Thumb — WebKit/Blink */
+.sliderRoot::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 24px;
+  height: 36px;
+  margin-top: -6px;
+  background: linear-gradient(
+    to right,
+    transparent calc(50% - 1px),
+    var(--color-header-text) calc(50% - 1px),
+    var(--color-header-text) calc(50% + 1px),
+    transparent calc(50% + 1px)
+  );
+  border: none;
+  border-radius: 0;
+  cursor: pointer;
 }
 
-.sliderThumb {
-  position: relative;
-  display: block;
+/* Track — Firefox */
+.sliderRoot::-moz-range-track {
+  height: 24px;
+  background: repeating-linear-gradient(
+    to right,
+    rgba(255, 255, 255, 0.35) 0px,
+    rgba(255, 255, 255, 0.35) 1px,
+    transparent 1px,
+    transparent 8px
+  );
+  border-radius: 0;
+  border: none;
+}
+
+/* Progress fill — Firefox (hide to match no-fill design) */
+.sliderRoot::-moz-range-progress {
+  background: transparent;
+  height: 24px;
+}
+
+/* Thumb — Firefox */
+.sliderRoot::-moz-range-thumb {
   width: 24px;
   height: 36px;
   background: linear-gradient(
@@ -113,29 +152,15 @@
     var(--color-header-text) calc(50% + 1px),
     transparent calc(50% + 1px)
   );
-  border-radius: 0;
   border: none;
+  border-radius: 0;
   cursor: pointer;
-  outline: none;
-  touch-action: none;
-  -webkit-user-select: none;
-  -webkit-tap-highlight-color: transparent;
 }
 
-/* Expanded transparent hit area: 44px wide × 44px tall */
-.sliderThumb::before {
-  content: '';
-  position: absolute;
-  inset: -4px -10px;
-}
-
-.sliderThumb:focus-visible {
+/* Focus ring */
+.sliderRoot:focus-visible {
   outline: 2px solid var(--color-header-text);
   outline-offset: 3px;
-}
-
-.sliderThumb:active {
-  cursor: pointer;
 }
 
 .sliderLabels {
@@ -148,12 +173,12 @@
 /* ── Credits button ──────────────────────────────────────────── */
 .creditsBtn {
   display: flex;
-  align-items: center;
+  justify-content: space-between;
   gap: var(--space-2);
   width: 100%;
   padding: var(--space-3) var(--space-4);
   border: 1px solid var(--color-header-border);
-  border-radius: var(--radius-md);
+  /* border-radius: var(--radius-md); */
   background: transparent;
   color: var(--color-header-text);
   font-size: var(--text-sm);
@@ -176,8 +201,9 @@
 
 /* ── Result cards ────────────────────────────────────────────── */
 .resultCards {
-  display: grid;
+  display: flex;
   grid-template-columns: 1fr 1fr;
+  flex-direction: column;
   gap: var(--space-3);
   padding: var(--space-4);
   background: var(--color-bg);
@@ -189,7 +215,7 @@
   flex-direction: column;
   gap: var(--space-1);
   padding: var(--space-4);
-  border-radius: var(--radius-lg);
+  /* border-radius: var(--radius-lg); */
 }
 
 .cardNetto {
@@ -201,17 +227,16 @@
 }
 
 .cardLabel {
-  font-size: var(--text-xs);
-  font-weight: var(--font-weight-medium);
-  color: rgba(255, 255, 255, 0.7);
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
+  font-size: var(--text-sm);
+  color: rgba(255, 255, 255, 0.9);
+  letter-spacing: 0.03em;
+  /* text-transform: uppercase; */
 }
 
 .cardValue {
   font-family: var(--font-mono);
-  font-size: var(--text-xl);
-  font-weight: var(--font-weight-bold);
+  font-size: var(--text-2xl);
+  font-weight: var(--font-weight-medium);
   font-variant-numeric: tabular-nums;
   color: #ffffff;
   line-height: 1.2;
@@ -227,7 +252,7 @@
 .tab {
   flex: 1;
   padding: var(--space-3) var(--space-2);
-  font-size: var(--text-sm);
+  font-size: var(--text-xs);
   font-weight: var(--font-weight-medium);
   color: var(--color-text-muted);
   border: none;
@@ -236,6 +261,12 @@
   min-height: 44px;
   border-bottom: 2px solid transparent;
   transition: color 120ms, border-color 120ms;
+}
+
+@media (min-width: 480px) {
+  .tab {
+    font-size: var(--text-sm);
+  }
 }
 
 .tabActive {
@@ -298,6 +329,15 @@
   display: flex;
   align-items: flex-end;
   z-index: 100;
+  /* Hidden by default */
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 200ms ease;
+}
+
+.creditsOverlayVisible {
+  opacity: 1;
+  pointer-events: auto;
 }
 
 .creditsPanel {
@@ -307,6 +347,12 @@
   width: 100%;
   max-height: 80dvh;
   overflow-y: auto;
+  transform: translateY(100%);
+  transition: transform 250ms cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+.creditsOverlayVisible .creditsPanel {
+  transform: translateY(0);
 }
 
 .creditsPanelHeader {
@@ -368,22 +414,50 @@
   cursor: pointer;
 }
 
-.childInput {
-  width: 64px;
+.childStepper {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  border: 1.5px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+}
+
+.stepperBtn {
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--color-bg-secondary);
+  color: var(--color-text);
+  border: none;
+  font-size: var(--text-lg);
+  line-height: 1;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: background 0.1s;
+}
+
+.stepperBtn:hover:not(:disabled) {
+  background: var(--color-border);
+}
+
+.stepperBtn:disabled {
+  color: var(--color-text-muted);
+  cursor: not-allowed;
+}
+
+.stepperValue {
+  width: 40px;
   text-align: center;
   font-family: var(--font-mono);
   font-size: var(--text-base);
   color: var(--color-text);
-  background: var(--color-bg);
-  border: 1.5px solid var(--color-border);
-  border-radius: var(--radius-sm);
-  padding: var(--space-2);
-  min-height: 44px;
-  outline: none;
-}
-
-.childInput:focus {
-  border-color: var(--color-accent);
+  border-left: 1.5px solid var(--color-border);
+  border-right: 1.5px solid var(--color-border);
+  padding: var(--space-2) 0;
+  user-select: none;
 }
 
 /* ── Responsive ──────────────────────────────────────────────── */

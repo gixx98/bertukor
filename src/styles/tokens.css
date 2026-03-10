@@ -73,6 +73,9 @@
   --color-bar-szja: #2563eb;
   --color-bar-tb: #f97316;
   --color-bar-netto: #eab308;
+  --color-bar-transport: #8b5cf6;
+  --color-bar-leisure: #10b981;
+  --color-danger: #ef4444;
 
   /* Typography — large sizes */
   --text-4xl: 2.5rem;

@@ -1,9 +1,10 @@
 import { useState, useMemo, useCallback } from 'react';
-import * as Slider from '@radix-ui/react-slider';
 import { calculateFromBrutto } from '../../utils/salary';
 import { getPercentile } from '../../utils/percentiles';
 import SalaryBreakdown from '../SalaryBreakdown/SalaryBreakdown';
 import PercentileGauge from '../PercentileGauge/PercentileGauge';
+import SalaryContext from '../SalaryContext/SalaryContext';
+import { FEATURES } from '../../config/features';
 import styles from './Calculator.module.css';
 
 const SLIDER_MIN = 0;
@@ -62,8 +63,8 @@ export default function Calculator() {
     return getPercentile(breakdown.brutto);
   }, [breakdown.brutto]);
 
-  const handleSliderChange = useCallback((values) => {
-    const val = values[0];
+  const handleSliderChange = useCallback((e) => {
+    const val = e.target.valueAsNumber;
     setSalary(val);
     setRawInput(formatThousands(val));
   }, []);
@@ -123,30 +124,26 @@ export default function Calculator() {
         </div>
 
         <hr className={styles.rule} />
-
-        <Slider.Root
-          className={styles.sliderRoot}
-          style={{ touchAction: 'none' }}
-          min={SLIDER_MIN}
-          max={SLIDER_MAX}
-          step={SLIDER_STEP}
-          value={[Math.min(salary, SLIDER_MAX)]}
-          onValueChange={handleSliderChange}
-          aria-label="Bruttó fizetés csúszka"
-        >
-          <Slider.Track className={styles.sliderTrack}>
-            <Slider.Range className={styles.sliderRange} />
-          </Slider.Track>
-          <Slider.Thumb className={styles.sliderThumb} />
-        </Slider.Root>
-        <div className={styles.sliderLabels}>
-          <span>0</span>
-          <span>3M</span>
+        <div>
+          <input
+            type="range"
+            className={styles.sliderRoot}
+            min={SLIDER_MIN}
+            max={SLIDER_MAX}
+            step={SLIDER_STEP}
+            value={Math.min(salary, SLIDER_MAX)}
+            onChange={handleSliderChange}
+            aria-label="Bruttó fizetés csúszka"
+          />
+          <div className={styles.sliderLabels}>
+            <span>0</span>
+            <span>3M</span>
+          </div>
         </div>
 
         <button className={styles.creditsBtn} onClick={() => setShowCredits(true)}>
-          <span className={styles.creditsBtnChevron}>›</span>
           Kedvezmények beállítása
+          <span className={styles.creditsBtnChevron}>›</span>
         </button>
       </div>
 
@@ -188,6 +185,16 @@ export default function Calculator() {
         >
           Munkáltató
         </button>
+        {FEATURES.salaryContext && (
+          <button
+            role="tab"
+            aria-selected={activeTab === 'kontextus'}
+            className={activeTab === 'kontextus' ? `${styles.tab} ${styles.tabActive}` : styles.tab}
+            onClick={() => setActiveTab('kontextus')}
+          >
+            Kontextus
+          </button>
+        )}
       </div>
 
       {/* 4. Tab panels */}
@@ -195,14 +202,17 @@ export default function Calculator() {
         {activeTab === 'bontas' && <SalaryBreakdown breakdown={breakdown} />}
         {activeTab === 'rangsor' && <PercentileGauge percentile={percentile} grossSalary={breakdown.brutto} />}
         {activeTab === 'munkaltato' && <MunkaaltatoPanel breakdown={breakdown} />}
+        {activeTab === 'kontextus' && FEATURES.salaryContext && (
+          <SalaryContext breakdown={breakdown} percentile={percentile} />
+        )}
       </div>
 
       {/* 5. Credits overlay */}
-      {showCredits && (
-        <div
-          className={styles.creditsOverlay}
-          onClick={(e) => { if (e.target === e.currentTarget) setShowCredits(false); }}
-        >
+      <div
+        className={`${styles.creditsOverlay}${showCredits ? ` ${styles.creditsOverlayVisible}` : ''}`}
+        onClick={(e) => { if (e.target === e.currentTarget) setShowCredits(false); }}
+        aria-hidden={!showCredits}
+      >
           <div className={styles.creditsPanel}>
             <div className={styles.creditsPanelHeader}>
               <h2 className={styles.creditsPanelTitle}>Kedvezmények</h2>
@@ -217,18 +227,28 @@ export default function Calculator() {
 
             <div className={styles.creditsContent}>
               <div className={styles.creditRow}>
-                <label className={styles.creditLabel} htmlFor="child-count">
+                <span className={styles.creditLabel}>
                   Eltartott gyermekek száma
-                </label>
-                <input
-                  id="child-count"
-                  type="number"
-                  min="0"
-                  max="10"
-                  className={styles.childInput}
-                  value={options.childCount}
-                  onChange={(e) => handleOptionChange('childCount', Math.max(0, parseInt(e.target.value, 10) || 0))}
-                />
+                </span>
+                <div className={styles.childStepper}>
+                  <button
+                    type="button"
+                    className={styles.stepperBtn}
+                    aria-label="Csökkentés"
+                    disabled={options.childCount === 0}
+                    onClick={() => handleOptionChange('childCount', options.childCount - 1)}
+                  >−</button>
+                  <span className={styles.stepperValue} aria-live="polite">
+                    {options.childCount}
+                  </span>
+                  <button
+                    type="button"
+                    className={styles.stepperBtn}
+                    aria-label="Növelés"
+                    disabled={options.childCount === 10}
+                    onClick={() => handleOptionChange('childCount', options.childCount + 1)}
+                  >+</button>
+                </div>
               </div>
 
               <div className={styles.creditRow}>
@@ -285,7 +305,6 @@ export default function Calculator() {
             </div>
           </div>
         </div>
-      )}
-    </div>
+      </div>
   );
 }
